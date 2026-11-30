@@ -27,37 +27,10 @@ docs/
 └── TEST_FASE1.md               casi di test della fase 1
 ```
 
-## Compilazione
-
-Dalla cartella principale del progetto:
-
-```bash
-# Linux / macOS
-mkdir -p out
-javac -d out $(find src -name "*.java")
-```
-
-```bat
-:: Windows (cmd)
-mkdir out
-javac -d out src\chat\common\*.java src\chat\server\*.java src\chat\client\*.java
-```
-
-Richiede JDK 11 o superiore.
-
 ## Esecuzione
 
-Terminale 1 — server (porta di default 5000):
-
-```bash
-java -cp out chat.server.ChatServer [porta]
-```
-
-Terminale 2 — client (default 127.0.0.1:5000):
-
-```bash
-java -cp out chat.client.ChatClient [host] [porta]
-```
+Terminale 1 — server (porta di default 5000)
+Terminale 2 — client (default 127.0.0.1:5000)
 
 ### Comandi del client
 
@@ -73,10 +46,10 @@ java -cp out chat.client.ChatClient [host] [porta]
  ===  CONSOLE CLIENT CHAT  ===
 
   -- CLIENT --  Connesso a 127.0.0.1:5000
-  -- CLIENT --  Scegli il tuo nickname: Mario_01
-  [OK] LOGIN Mario_01
+  -- CLIENT --  Scegli il tuo nickname: hdfrg75
+  [OK] LOGIN hdfrg75
 ciao a tutti
-[Mario_01]: ciao a tutti
+[hdfrg75]: ciao a tutti
 /quit
   [OK] BYE
 ```
