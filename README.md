@@ -3,7 +3,7 @@
 Progetto del Laboratorio di Programmazione Java: applicazione di messaggistica
 istantanea basata su socket TCP e architettura client-server.
 
-**Autore:** _Nome Cognome_ — **Classe/Corso:** _..._ — **Consegna:** _gg/mm/aaaa_
+**Autore:** _Diego Scatizzi_ — **Classe: 5BIA** _..._ — **Consegna:** _10/12/2026_
 
 ## Stato del progetto
 
