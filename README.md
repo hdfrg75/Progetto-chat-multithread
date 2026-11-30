@@ -10,9 +10,9 @@ istantanea basata su socket TCP e architettura client-server.
 | Fase | Periodo | Contenuto | Stato |
 |------|---------|-----------|-------|
 | 1 | Sett. 1, giorni 1-3 | Protocollo, struttura del progetto, un client alla volta, disconnessione base | ☑ |
-| 2 | Sett. 1, giorni 4-7 | Più client concorrenti, broadcast sincronizzato | Da fare |
-| 3 | Sett. 2, giorni 8-10 | Nickname univoci, messaggi privati, elenco utenti, gestione errori/timeout | Da fare |
-| 4 | Sett. 2, giorni 11-14 | Test multi-client, pulizia del codice, documentazione finale | Da fare |
+| 2 | Sett. 1, giorni 4-7 | Più client concorrenti, broadcast sincronizzato | ☐ |
+| 3 | Sett. 2, giorni 8-10 | Nickname univoci, messaggi privati, elenco utenti, gestione errori/timeout | ☐ |
+| 4 | Sett. 2, giorni 11-14 | Test multi-client, pulizia del codice, documentazione finale | ☐ |
 
 ## Struttura
 
