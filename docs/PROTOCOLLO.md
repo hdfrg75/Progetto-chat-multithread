@@ -31,10 +31,10 @@ case-insensitive (`msg` = `MSG`); l'argomento viene passato così com'è.
 ## Esempio
 
 ```
-C: LOGIN Mario_01
-S: OK LOGIN Mario_01
+C: LOGIN hdfrg75
+S: OK LOGIN hdfrg75
 C: MSG ciao a tutti
-S: MSG Mario_01 ciao a tutti
+S: MSG hdfrg75 ciao a tutti
 C: FOO
 S: ERR Comando sconosciuto: FOO
 C: QUIT
