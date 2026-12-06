@@ -15,8 +15,7 @@ Test eseguiti avviando il server su una porta libera e collegando più client TC
 | 8 | `QUIT` pulito | B invia `QUIT` | B riceve `OK BYE`, A riceve l'`INFO` di uscita | Come atteso |
 | 9 | Messaggio prima del login | client D invia `MSG ciao` | `ERR Devi prima fare LOGIN`, nessun broadcast | Come atteso; D che si disconnette non genera `INFO` |
 | 10 | UTF-8 | A invia `MSG perché — è così 😀` | messaggio ricevuto identico | Come atteso (sul flusso di rete) |
-| 11 | Stress concorrente | 20 client loggati, ognuno invia 50 messaggi in parallelo | ogni client riceve 1000 messaggi, integri, senza duplicati né righe mescolate | Come atteso: 20 client su 20 hanno ricevuto 1000 messaggi integri e distinti, nessuna eccezione nel log |
-| 12 | Chiusura simultanea | i 20 client chiudono il socket senza `QUIT` | il server logga 20 disconnessioni e resta attivo | Come atteso; un nuovo client si collega e fa login subito dopo |
+
 
 Nota: nel log del server (non sulla rete) gli accenti possono comparire come `?` se la console non è
 UTF-8; si risolve avviando il server con `-Dstdout.encoding=UTF-8`.
