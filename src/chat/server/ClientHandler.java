@@ -12,15 +12,37 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * Gestisce la sessione di UN client: legge le righe, interpreta i comandi
- * del protocollo e risponde. Alla fine chiude sempre stream e socket.
+ * del protocollo e risponde. Alla fine chiude sempre stream e socket e
+ * rimuove il client dall'elenco condiviso.
+ *
+ * FASE 2: ogni istanza gira in un thread diverso. Gli unici dati condivisi
+ * con gli altri thread sono la lista in GestoreConnessioni (protetta da
+ * synchronized) e il PrintWriter di questo client, su cui println() e'
+ * gia' thread-safe: le righe inviate da thread diversi non si mescolano.
  */
 public class ClientHandler implements Runnable {
 
     private final Socket socket;
-    private String nickname; // null finche' il client non ha fatto LOGIN
+    private final GestoreConnessioni gestore;
+    // volatile: scritto dal thread di questo client, letto anche dai thread degli altri (broadcast)
+    private volatile String nickname; // null finche' il client non ha fatto LOGIN
+    private volatile PrintWriter out;  // usato anche dagli altri thread tramite inviaRiga()
 
-    public ClientHandler(Socket socket) {
+    public ClientHandler(Socket socket, GestoreConnessioni gestore) {
         this.socket = socket;
+        this.gestore = gestore;
+    }
+
+    public String getNickname() {
+        return nickname;
+    }
+
+    /** Invia una riga a questo client. Chiamabile da qualsiasi thread (println e' sincronizzato). */
+    public void inviaRiga(String riga) {
+        PrintWriter w = out;
+        if (w != null) {
+            w.println(riga);
+        }
     }
 
     @Override
@@ -30,13 +52,14 @@ public class ClientHandler implements Runnable {
         try (Socket s = socket;
              BufferedReader in = new BufferedReader(
                      new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
-             PrintWriter out = new PrintWriter(
+             PrintWriter scrittore = new PrintWriter(
                      new OutputStreamWriter(s.getOutputStream(), StandardCharsets.UTF_8), true)) {
 
+            this.out = scrittore;
             boolean quitRicevuto = false;
             String riga;
             while (!quitRicevuto && (riga = in.readLine()) != null) {
-                quitRicevuto = !elaboraRiga(riga, out);
+                quitRicevuto = !elaboraRiga(riga, scrittore);
             }
 
             if (quitRicevuto) {
@@ -49,6 +72,12 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             // Es. "Connection reset": disconnessione anomala del client
             log("errore di rete: " + e.getMessage());
+        } finally {
+            // In ogni caso (QUIT, disconnessione brusca, errore) il client esce dall'elenco
+            // condiviso, cosi' gli altri non provano a scrivergli piu' e vengono avvisati.
+            if (nickname != null) {
+                gestore.rimuovi(this);
+            }
         }
     }
 
@@ -92,6 +121,7 @@ public class ClientHandler implements Runnable {
             nickname = nick;
             out.println(Protocollo.RISP_OK + " LOGIN " + nickname);
             log("login di " + nickname);
+            gestore.aggiungi(this); // da ora riceve i broadcast; tutti ricevono INFO di ingresso
         }
     }
 
@@ -102,9 +132,8 @@ public class ClientHandler implements Runnable {
             out.println(Protocollo.RISP_ERR + " Messaggio vuoto");
         } else {
             log("messaggio di " + nickname + ": " + testo);
-            // FASE 1: eco al solo mittente.
-            // FASE 2: diventera' un broadcast a tutti i client connessi.
-            out.println(Protocollo.RISP_MSG + " " + nickname + " " + testo);
+            // FASE 2: broadcast a tutti i client connessi (mittente compreso)
+            gestore.inviaBroadcast(nickname, testo);
         }
     }
 
