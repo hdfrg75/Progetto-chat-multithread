@@ -5,10 +5,10 @@ Test eseguiti avviando il server su una porta libera e collegando più client TC
 
 | # | Caso | Azione | Esito atteso | Esito osservato |
 |---|------|--------|--------------|-----------------|
-| 1 | Secondo client mentre il primo è connesso | A fa login e resta inattivo; B si collega | B accettato subito, senza aspettare A | Come atteso: `OK LOGIN bobby` immediato |
-| 2 | Notifica di ingresso | B fa login | A e B ricevono `INFO bobby e' entrato in chat` | Come atteso |
-| 3 | Broadcast | A invia `MSG ciao a tutti` | A e B ricevono `MSG alice ciao a tutti` | Come atteso |
-| 4 | Broadcast in senso inverso | B invia `MSG ciao alice` | A e B ricevono il messaggio | Come atteso |
+| 1 | Secondo client mentre il primo è connesso | A fa login e resta inattivo; B si collega | B accettato subito, senza aspettare A | Come atteso: `OK LOGIN bob` immediato |
+| 2 | Notifica di ingresso | B fa login | A e B ricevono `INFO bob e' entrato in chat` | Come atteso |
+| 3 | Broadcast | A invia `MSG ciao a tutti` | A e B ricevono `MSG mario ciao a tutti` | Come atteso |
+| 4 | Broadcast in senso inverso | B invia `MSG ciao mario` | A e B ricevono il messaggio | Come atteso |
 | 5 | Tre client | C fa login | C, A e B ricevono l'`INFO` di ingresso | Come atteso |
 | 6 | Caduta di un client senza `QUIT` | C chiude il socket | A e B ricevono `INFO carol_3 ha lasciato la chat`; il server logga `client disconnesso senza QUIT` | Come atteso |
 | 7 | Chat dopo la caduta | A invia un messaggio | A e B lo ricevono, il server non va in crash | Come atteso |
