@@ -56,17 +56,6 @@ ciao a tutti
   [OK] BYE
 ```
 
-## Esecuzione
-
-```
-mkdir out
-javac -d out $(find src -name '*.java')
-java -cp out chat.server.ChatServer [porta]            # terminale 1
-java -cp out chat.client.ChatClient [host] [porta]     # terminali 2, 3, ... (uno per utente)
-```
-
-Per vedere correttamente accenti ed emoji nel log del server: `java -Dstdout.encoding=UTF-8 -cp out chat.server.ChatServer`.
-
 ### Esempio di sessione (due client)
 
 ```
