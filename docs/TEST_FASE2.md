@@ -6,7 +6,7 @@ Test eseguiti avviando il server su una porta libera e collegando più client TC
 | # | Caso | Azione | Esito atteso | Esito osservato |
 |---|------|--------|--------------|-----------------|
 | 1 | Secondo client mentre il primo è connesso | A fa login e resta inattivo; B si collega | B accettato subito, senza aspettare A | Come atteso: `OK LOGIN bob` immediato |
-| 2 | Notifica di ingresso | B fa login | A e B ricevono `INFO bob e' entrato in chat` | Come atteso |
+| 2 | Notifica di ingresso | B fa login | A e B ricevono `INFO bob è entrato in chat` | Come atteso |
 | 3 | Broadcast | A invia `MSG ciao a tutti` | A e B ricevono `MSG mario ciao a tutti` | Come atteso |
 | 4 | Broadcast in senso inverso | B invia `MSG ciao mario` | A e B ricevono il messaggio | Come atteso |
 | 5 | Tre client | C fa login | C, A e B ricevono l'`INFO` di ingresso | Come atteso |
