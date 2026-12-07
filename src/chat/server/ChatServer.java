@@ -9,24 +9,28 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Server della chat - FASE 2: serve PIU' client contemporaneamente.
+ * Server della chat: serve PIU' client contemporaneamente.
  *
  * Il thread principale fa solo accept() in ciclo e consegna ogni socket a un
  * thread del pool (ExecutorService): cosi' accept() non resta mai bloccato
  * dietro una sessione e le nuove connessioni vengono accettate subito.
  * Lo stato condiviso (client connessi) e' in GestoreConnessioni.
+ *
+ * Uso: ChatServer [porta] [timeoutInattivitaSecondi]
  */
 public class ChatServer {
 
     public static void main(String[] args) {
-        int porta = leggiPorta(args);
+        int porta = leggiIntero(args, 0, Protocollo.PORTA_DEFAULT, "Porta");
+        int timeoutSec = leggiIntero(args, 1, Protocollo.TIMEOUT_INATTIVITA_DEFAULT_SEC, "Timeout");
         GestoreConnessioni gestore = new GestoreConnessioni();
         // Pool "cached": crea un thread per client se serve e riusa quelli liberi
         ExecutorService executor = Executors.newCachedThreadPool();
 
         try (ServerSocket server = new ServerSocket(porta)) {
             System.out.println("\n ===  CONSOLE SERVER CHAT  === \n");
-            System.out.println("[SERVER] In ascolto sulla porta " + porta + "...");
+            System.out.println("[SERVER] In ascolto sulla porta " + porta
+                    + " (timeout di inattivita': " + timeoutSec + " s)...");
 
             while (true) {
                 try {
@@ -34,8 +38,8 @@ public class ChatServer {
                     System.out.println("  -- SERVER --  Connessione da "
                             + cliente.getInetAddress().getHostAddress() + ":" + cliente.getPort());
 
-                    // FASE 2: ogni sessione gira in un thread del pool
-                    executor.submit(new ClientHandler(cliente, gestore));
+                    // Ogni sessione gira in un thread del pool
+                    executor.submit(new ClientHandler(cliente, gestore, timeoutSec * 1000));
 
                 } catch (IOException e) {
                     // Un errore su un singolo client non deve fermare il server
@@ -49,14 +53,19 @@ public class ChatServer {
         }
     }
 
-    private static int leggiPorta(String[] args) {
-        if (args.length > 0) {
+    /** Legge l'argomento numero 'indice' come intero positivo, altrimenti usa il valore di default. */
+    private static int leggiIntero(String[] args, int indice, int predefinito, String nome) {
+        if (args.length > indice) {
             try {
-                return Integer.parseInt(args[0]);
+                int valore = Integer.parseInt(args[indice]);
+                if (valore > 0) {
+                    return valore;
+                }
             } catch (NumberFormatException e) {
-                System.out.println("Porta non valida, uso " + Protocollo.PORTA_DEFAULT);
+                // gestito sotto: valore non valido
             }
+            System.out.println(nome + " non valido, uso " + predefinito);
         }
-        return Protocollo.PORTA_DEFAULT;
+        return predefinito;
     }
 }
