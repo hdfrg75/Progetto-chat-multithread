@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -19,7 +20,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *  - "ricezione-server": ascolta di continuo il socket e stampa quanto arriva.
  * Cosi' la lettura da tastiera non blocca la ricezione dei messaggi.
  *
- * Comandi utente:  testo libero = messaggio pubblico | /nick <nome> | /quit
+ * Comandi utente:  testo libero = messaggio pubblico | /nick <nome> | /priv <nome> <testo>
+ *                   | /list | /quit
  */
 public class ChatClient {
 
@@ -33,7 +35,7 @@ public class ChatClient {
 
         System.out.println("\n ===  CONSOLE CLIENT CHAT  === \n");
 
-        try (Socket socket = new Socket(host, porta);
+        try (Socket socket = connetti(host, porta);
              BufferedReader tastiera = new BufferedReader(
                      new InputStreamReader(System.in, StandardCharsets.UTF_8));
              BufferedReader in = new BufferedReader(
@@ -42,7 +44,8 @@ public class ChatClient {
                      new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8), true)) {
 
             System.out.println("  -- CLIENT --  Connesso a " + host + ":" + porta);
-            System.out.println("  -- CLIENT --  Comandi: /nick <nome>, /quit. Altro testo = messaggio.");
+            System.out.println("  -- CLIENT --  Comandi: /nick <nome>, /priv <nome> <testo>, /list, /quit."
+                    + " Altro testo = messaggio pubblico.");
 
             Thread ricezione = new Thread(() -> ascoltaServer(in), "ricezione-server");
             ricezione.setDaemon(true);
@@ -68,6 +71,18 @@ public class ChatClient {
         }
     }
 
+    /** Si collega al server con un timeout: se il server non risponde non restiamo bloccati. */
+    private static Socket connetti(String host, int porta) throws IOException {
+        Socket socket = new Socket();
+        try {
+            socket.connect(new InetSocketAddress(host, porta), Protocollo.TIMEOUT_CONNESSIONE_MS);
+        } catch (IOException e) {
+            socket.close();
+            throw e;
+        }
+        return socket;
+    }
+
     /** Legge la tastiera e traduce i comandi utente in richieste del protocollo. */
     private static void cicloInvio(BufferedReader tastiera, PrintWriter out) throws IOException {
         String riga;
@@ -86,6 +101,10 @@ public class ChatClient {
                 return;
             } else if (riga.toLowerCase().startsWith("/nick ")) {
                 out.println(Protocollo.CMD_LOGIN + " " + riga.substring(6).trim());
+            } else if (riga.toLowerCase().startsWith("/priv ")) {
+                out.println(Protocollo.CMD_PRIV + " " + riga.substring(6).trim());
+            } else if (riga.equalsIgnoreCase("/list")) {
+                out.println(Protocollo.CMD_LIST);
             } else {
                 out.println(Protocollo.CMD_MSG + " " + riga);
             }
@@ -125,6 +144,11 @@ public class ChatClient {
             case Protocollo.RISP_MSG:
                 String[] mt = parti[1].split(" ", 2);
                 return "[" + mt[0] + "]: " + (mt.length > 1 ? mt[1] : "");
+            case Protocollo.RISP_PRIV:
+                String[] pt = parti[1].split(" ", 2);
+                return "[privato da " + pt[0] + "]: " + (pt.length > 1 ? pt[1] : "");
+            case Protocollo.RISP_USERS:
+                return "  -- UTENTI --  " + parti[1].replace(" ", ", ");
             case Protocollo.RISP_INFO:
                 return "  -- INFO --  " + parti[1];
             case Protocollo.RISP_OK:
