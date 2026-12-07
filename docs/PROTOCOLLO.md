@@ -23,7 +23,7 @@ case-insensitive (`msg` = `MSG`); l'argomento viene passato così com'è.
 | `MSG` | `MSG <mittente> <testo>` | Messaggio di chat |
 | `PRIV` | `PRIV <mittente> <testo>` | Messaggio privato ricevuto (arriva solo al destinatario) |
 | `USERS` | `USERS <nick> <nick> ...` | Elenco degli utenti connessi (risposta a `LIST`) |
-| `INFO` | `INFO <testo>` | Notifica del server a tutti i client loggati: `INFO <nick> e' entrato in chat`, `INFO <nick> ha lasciato la chat` |
+| `INFO` | `INFO <testo>` | Notifica del server a tutti i client loggati: `INFO <nick> è entrato in chat`, `INFO <nick> ha lasciato la chat` |
 
 ## Regole generali
 
@@ -36,7 +36,7 @@ case-insensitive (`msg` = `MSG`); l'argomento viene passato così com'è.
 
 ## Notifiche di ingresso/uscita (fase 2)
 
-Dopo un `LOGIN` riuscito il server invia `INFO <nick> e' entrato in chat` a tutti i client loggati
+Dopo un `LOGIN` riuscito il server invia `INFO <nick> è entrato in chat` a tutti i client loggati
 (compreso quello appena entrato). Quando un client loggato esce (con `QUIT` o per caduta della
 connessione) gli altri ricevono `INFO <nick> ha lasciato la chat`.
 
