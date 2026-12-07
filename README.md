@@ -11,7 +11,7 @@ istantanea basata su socket TCP e architettura client-server.
 |------|---------|-----------|-------|
 | 1 | Sett. 1, giorni 1-3 | Protocollo, struttura del progetto, un client alla volta, disconnessione base | ☑ |
 | 2 | Sett. 1, giorni 4-7 | Più client concorrenti, broadcast sincronizzato | ☑ |
-| 3 | Sett. 2, giorni 8-10 | Nickname univoci, messaggi privati, elenco utenti, gestione errori/timeout | ☐ |
+| 3 | Sett. 2, giorni 8-10 | Nickname univoci, messaggi privati, elenco utenti, gestione errori/timeout | ☑ |
 | 4 | Sett. 2, giorni 11-14 | Test multi-client, pulizia del codice, documentazione finale | ☐ |
 
 ## Struttura
@@ -26,12 +26,13 @@ src/chat/
 docs/
 ├── PROTOCOLLO.md               specifica dei comandi e delle risposte
 ├── TEST_FASE1.md               casi di test della fase 1
-└── TEST_FASE2.md               casi di test della fase 2 (multi-client)
+├── TEST_FASE2.md               casi di test della fase 2 (multi-client)
+└── TEST_FASE3.md               casi di test della fase 3 (nickname, privati, elenco, timeout)
 ```
 
 ## Esecuzione
 
-Terminale 1 — server (porta di default 5000)
+Terminale 1 — server (porta di default 5000; secondo parametro facoltativo: timeout di inattività in secondi, default 300)
 Terminale 2 — client (default 127.0.0.1:5000)
 
 ### Comandi del client
@@ -39,7 +40,9 @@ Terminale 2 — client (default 127.0.0.1:5000)
 | Digiti | Effetto |
 |--------|---------|
 | testo libero | invia un messaggio pubblico |
-| `/nick <nome>` | effettua il login con quel nickname (3-16 caratteri: lettere, cifre, `_`) |
+| `/nick <nome>` | effettua il login con quel nickname (3-16 caratteri: lettere, cifre, `_`; deve essere libero) |
+| `/priv <nome> <testo>` | invia un messaggio privato a un solo utente |
+| `/list` | mostra gli utenti connessi |
 | `/quit` | chiude la sessione |
 
 ### Esempio di sessione
@@ -78,6 +81,19 @@ ciao a tutti
   generano una notifica `INFO` per tutti.
 - Se un client cade senza `/quit`, `ClientHandler` lo toglie dall'elenco (blocco `finally`) e gli altri
   continuano a chattare.
-- Limiti noti (fase 3): i nickname non sono ancora univoci; nessun timeout di inattività.
 
-Dettagli in [`docs/PROTOCOLLO.md`](docs/PROTOCOLLO.md) e [`docs/TEST_FASE1.md`](docs/TEST_FASE1.md) e [`docs/TEST_FASE2.md`](docs/TEST_FASE2.md).
+## Note sulla fase 3
+
+- **Nickname univoci:** il controllo "nick già in uso" (senza distinguere maiuscole/minuscole) e l'inserimento
+  nell'elenco avvengono nello stesso blocco `synchronized` (`GestoreConnessioni.registra`), così due login
+  simultanei con lo stesso nome non possono riuscire entrambi.
+- **Messaggi privati** (`PRIV`): inviati solo al destinatario; il mittente riceve `OK PRIV <destinatario>`.
+  Errori gestiti: utente inesistente, messaggio a se stessi, testo mancante, login non fatto.
+- **Elenco utenti** (`LIST` → `USERS nick1 nick2 ...`).
+- **Timeout:** `setSoTimeout` sul socket del server: un client che non invia nulla per il tempo stabilito riceve
+  `ERR Timeout...` e viene disconnesso (il thread si libera). Il client usa un timeout di 5 s per collegarsi.
+- **Input non validi:** righe oltre 500 caratteri rifiutate con `ERR` (la connessione resta aperta).
+- Limiti noti: la lunghezza massima è controllata dopo la lettura della riga, quindi non protegge da una riga
+  enorme senza fine; non c'è un limite al numero di client contemporanei.
+
+Dettagli in [`docs/PROTOCOLLO.md`](docs/PROTOCOLLO.md) e [`docs/TEST_FASE1.md`](docs/TEST_FASE1.md), [`docs/TEST_FASE2.md`](docs/TEST_FASE2.md) e [`docs/TEST_FASE3.md`](docs/TEST_FASE3.md).
