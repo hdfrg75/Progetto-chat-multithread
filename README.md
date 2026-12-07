@@ -64,8 +64,8 @@ ciao a tutti
 ```
 Client A:  Scegli il tuo nickname: mario          Client B:  Scegli il tuo nickname: bob
   [OK] LOGIN mario                                  [OK] LOGIN bob
-  -- INFO --  mario e' entrato in chat              -- INFO --  bob e' entrato in chat
-  -- INFO --  bob e' entrato in chat
+  -- INFO --  mario è entrato in chat              -- INFO --  bob è entrato in chat
+  -- INFO --  bob è entrato in chat
 ciao a tutti
 [mario]: ciao a tutti                             [mario]: ciao a tutti
 ```
