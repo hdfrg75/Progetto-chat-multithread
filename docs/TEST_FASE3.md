@@ -9,7 +9,7 @@ Per il caso 14 avviare il server con un timeout breve: `java -cp out chat.server
 | 1 | Nickname libero | A: login `mario` | `OK LOGIN mario` | Come atteso: `OK LOGIN mario` |
 | 2 | Nickname già in uso | B: login `mario` | `ERR Nickname gia' in uso: mario`, connessione ancora aperta | Come atteso: errore "Nickname già in uso", il client resta connesso |
 | 3 | Nickname in uso con maiuscole diverse | B: login `MARIO` | `ERR Nickname gia' in uso: MARIO` | 	Come atteso |
-| 4 | Nuovo tentativo con nick libero | B: `/nick bob` | `OK LOGIN bob`; A riceve `INFO bob è entrato in chat` | Come atteso; A vede l'`INFO` di ingresso di bob |
+| 4 | Nuovo tentativo con nick libero | B: `/nick bob` | `OK LOGIN bob`; A riceve `INFO bob e' entrato in chat` | Come atteso; A vede l'`INFO` di ingresso di bob |
 | 5 | Elenco utenti | A: `/list` | elenco con `mario` e `bob` | Come atteso: `mario, bob` |
 | 6 | Messaggio privato | A: `/priv bob ciao` | A: `OK PRIV bob`; solo B riceve il privato da mario | Come atteso: A riceve `OK PRIV bob`, B vede `[privato da mario]: ciao` |
 | 7 | Privato con terzo client | C collegato e loggato durante il caso 6 | C non vede il messaggio privato | Come atteso: C non vede il messaggio |
