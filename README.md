@@ -12,7 +12,7 @@ istantanea basata su socket TCP e architettura client-server.
 | 1 | Sett. 1, giorni 1-3 | Protocollo, struttura del progetto, un client alla volta, disconnessione base | ☑ |
 | 2 | Sett. 1, giorni 4-7 | Più client concorrenti, broadcast sincronizzato | ☑ |
 | 3 | Sett. 2, giorni 8-10 | Nickname univoci, messaggi privati, elenco utenti, gestione errori/timeout | ☑ |
-| 4 | Sett. 2, giorni 11-14 | Test multi-client, pulizia del codice, documentazione finale | ☐ |
+| 4 | Sett. 2, giorni 11-14 | Test multi-client, pulizia del codice, documentazione finale | ☑ |
 
 ## Struttura
 
@@ -64,8 +64,8 @@ ciao a tutti
 ```
 Client A:  Scegli il tuo nickname: mario          Client B:  Scegli il tuo nickname: bob
   [OK] LOGIN mario                                  [OK] LOGIN bob
-  -- INFO --  mario è entrato in chat              -- INFO --  bob è entrato in chat
-  -- INFO --  bob è entrato in chat
+  -- INFO --  mario e' entrato in chat              -- INFO --  bob e' entrato in chat
+  -- INFO --  bob e' entrato in chat
 ciao a tutti
 [mario]: ciao a tutti                             [mario]: ciao a tutti
 ```
@@ -95,5 +95,7 @@ ciao a tutti
 - **Input non validi:** righe oltre 500 caratteri rifiutate con `ERR` (la connessione resta aperta).
 - Limiti noti: la lunghezza massima è controllata dopo la lettura della riga, quindi non protegge da una riga
   enorme senza fine; non c'è un limite al numero di client contemporanei.
+
+Documentazione completa (realizzazione, funzionamento, test, criticità): `docs/DOCUMENTAZIONE.pdf`.
 
 Dettagli in [`docs/PROTOCOLLO.md`](docs/PROTOCOLLO.md) e [`docs/TEST_FASE1.md`](docs/TEST_FASE1.md), [`docs/TEST_FASE2.md`](docs/TEST_FASE2.md) e [`docs/TEST_FASE3.md`](docs/TEST_FASE3.md).
