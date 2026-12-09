@@ -24,7 +24,7 @@ public class ChatServer {
         int porta = leggiIntero(args, 0, Protocollo.PORTA_DEFAULT, "Porta");
         int timeoutSec = leggiIntero(args, 1, Protocollo.TIMEOUT_INATTIVITA_DEFAULT_SEC, "Timeout");
         GestoreConnessioni gestore = new GestoreConnessioni();
-        // Pool "cached": crea un thread per client se serve e riusa quelli liberi
+        // Pool dinamico di thread: crea un thread per client se serve e riusa quelli liberi
         ExecutorService executor = Executors.newCachedThreadPool();
 
         try (ServerSocket server = new ServerSocket(porta)) {
@@ -62,7 +62,6 @@ public class ChatServer {
                     return valore;
                 }
             } catch (NumberFormatException e) {
-                // gestito sotto: valore non valido
             }
             System.out.println(nome + " non valido, uso " + predefinito);
         }
