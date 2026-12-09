@@ -48,7 +48,7 @@ public class ChatClient {
                     + " Altro testo = messaggio pubblico.");
 
             Thread ricezione = new Thread(() -> ascoltaServer(in), "ricezione-server");
-            ricezione.setDaemon(true);
+            ricezione.setDaemon(true); //daemon = di servizio (termina bruscamente se necessario)
             ricezione.start();
 
             System.out.print("  -- CLIENT --  Scegli il tuo nickname: ");
