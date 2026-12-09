@@ -72,11 +72,9 @@ ciao a tutti
 
 ## Note sulla fase 2
 
-- Il server accetta ogni connessione in `ChatServer` e la affida a un thread del pool
-  (`Executors.newCachedThreadPool()`): `accept()` non resta mai bloccato dietro una sessione.
+- Il server accetta ogni connessione in `ChatServer` e la affida a un thread del pool.
 - L'elenco dei client loggati è in `GestoreConnessioni`; ogni accesso (aggiunta, rimozione, broadcast)
-  è in un blocco `synchronized` sulla stessa lista, quindi niente `ConcurrentModificationException`
-  né broadcast intrecciati.
+  è in un blocco `synchronized` sulla stessa lista.
 - `MSG` ora è un **broadcast** a tutti i client loggati (mittente compreso); ingresso e uscita
   generano una notifica `INFO` per tutti.
 - Se un client cade senza `/quit`, `ClientHandler` lo toglie dall'elenco (blocco `finally`) e gli altri
