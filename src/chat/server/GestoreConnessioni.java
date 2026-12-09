@@ -40,7 +40,7 @@ public class GestoreConnessioni {
         }
     }
 
-    /** Rimuove un client e avvisa gli altri dell'uscita. Idempotente. */
+    /** Rimuove un client e avvisa gli altri dell'uscita. */
     public void rimuovi(ClientHandler handler) {
         synchronized (clientConnessi) {
             if (clientConnessi.remove(handler)) {
