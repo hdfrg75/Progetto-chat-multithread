@@ -1,7 +1,6 @@
 # Test della fase 2 (più client concorrenti e broadcast)
 
-Test eseguiti avviando il server su una porta libera e collegando più client TCP in parallelo
-(connessioni "grezze" con script, per controllare riga per riga ciò che il server invia).
+Test eseguiti avviando il server su una porta libera e usando il client Java.
 
 | # | Caso | Azione | Esito atteso | Esito osservato |
 |---|------|--------|--------------|-----------------|
@@ -16,15 +15,7 @@ Test eseguiti avviando il server su una porta libera e collegando più client TC
 | 9 | Messaggio prima del login | client D invia `MSG ciao` | `ERR Devi prima fare LOGIN`, nessun broadcast | Come atteso; D che si disconnette non genera `INFO` |
 | 10 | UTF-8 | A invia `MSG perché — è così 😀` | messaggio ricevuto identico | Come atteso (sul flusso di rete) |
 
-
-Nota: nel log del server (non sulla rete) gli accenti possono comparire come `?` se la console non è
-UTF-8; si risolve avviando il server con `-Dstdout.encoding=UTF-8`.
-
 ## Limiti noti della fase 2
 
 - I nickname non sono ancora univoci (previsto in fase 3).
 - Nessun timeout di inattività sulla lettura (fase 3).
-- Il broadcast scrive ai client uno dopo l'altro tenendo il lock: un client con la rete molto lenta
-  potrebbe rallentare gli altri. Accettabile per questo progetto; una coda di invio per client sarebbe
-  lo sviluppo futuro.
-- Il pool `newCachedThreadPool` non pone un limite al numero di client contemporanei.
