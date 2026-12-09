@@ -48,11 +48,7 @@ public final class Protocollo {
     public static final String RISP_USERS = "USERS";
     public static final String RISP_INFO = "INFO";
 
-    private static final String NICK_REGEX = "[A-Za-z0-9_]{3,16}";
-
-    private Protocollo() {
-        // classe di sole costanti e utilita': non istanziabile
-    }
+    private static final String NICK_REGEX = "[A-Za-z0-9_]{3,16}"; //controlla la validità del nickname
 
     /** Divide una riga in {comando, argomento}. L'argomento e' "" se assente. */
     public static String[] dividi(String riga) {
