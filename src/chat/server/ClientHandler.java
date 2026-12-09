@@ -194,7 +194,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private void log(String testo) {
+    private void log(String testo) {  //  stampa sulla console un messaggio di log legato a una specifica connessione
         System.out.println("  -- SERVER --  [" + (nickname != null ? nickname : "?") + "] " + testo);
     }
 }
