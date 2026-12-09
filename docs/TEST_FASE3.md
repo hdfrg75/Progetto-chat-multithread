@@ -1,8 +1,6 @@
 # Test della fase 3 (nickname univoci, messaggi privati, elenco utenti, errori e timeout)
 
-Per ogni caso: azione, esito atteso, esito osservato. La colonna **Esito osservato** va compilata
-rifacendo il caso a mano con più terminali (un terminale per il server, uno per ogni client).
-Per il caso 14 avviare il server con un timeout breve: `java -cp out chat.server.ChatServer 5000 10`.
+Test eseguiti avviando il server su una porta libera e usando il client Java.
 
 | # | Caso | Azione | Esito atteso | Esito osservato |
 |---|------|--------|--------------|-----------------|
@@ -25,5 +23,5 @@ Per il caso 14 avviare il server con un timeout breve: `java -cp out chat.server
 ## Limiti noti della fase 3
 
 - La lunghezza massima della riga è controllata dopo la lettura: non protegge da una riga enorme senza fine.
-- Nessun limite al numero di client contemporanei (`newCachedThreadPool`).
+- Nessun limite al numero di client contemporanei.
 - Il broadcast e i privati scrivono tenendo il lock: un client con la rete molto lenta potrebbe rallentare gli altri.
