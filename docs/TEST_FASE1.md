@@ -1,7 +1,7 @@
 # Test della fase 1 (un client alla volta)
 
 Per ogni caso: azione, esito atteso, esito osservato. Test eseguiti avviando il server su una
-porta libera e usando sia il client Java sia una connessione TCP "grezza" per inviare input non validi.
+porta libera e usando il client Java.
 
 | # | Caso | Azione | Esito atteso | Esito osservato |
 |---|------|--------|--------------|-----------------|
